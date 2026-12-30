@@ -2,7 +2,11 @@ package com.amigoscode._2_developers._3_packages;
 
 // TODO: 1 - Import java.util.List and java.util.ArrayList, then create a List<String>
 //  in the useListFromUtil() method below.
-
+import java.util.List;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
+import com.amigoscode._2_developers._2_conditionals.IfStatements;
 
 // TODO: 2 - Import java.time.LocalDate, then use it in the printToday() method below.
 
@@ -21,7 +25,15 @@ public class PackageDemo {
     public static void useListFromUtil() {
         // TODO: 1 (continued) - Create a List<String> using ArrayList, add three fruits,
         //  and print the list. Make sure you have the import statements at the top.
-
+        List<String> fruits = new ArrayList<>();
+        fruits.add("Watermelon");
+        fruits.add("Mango");
+        fruits.add("Peach");
+        for(int i = 0; i < fruits.size(); i++) {
+            if(i > 0) System.out.printf(", ");
+            System.out.printf("%s", fruits.get(i));
+        }
+        System.out.println();
     }
 
     /**
@@ -30,7 +42,8 @@ public class PackageDemo {
     public static void printToday() {
         // TODO: 2 (continued) - Use LocalDate.now() to get today's date and print it.
         //  Make sure you have the import statement at the top.
-
+        LocalDate today = LocalDate.now();
+        System.out.println(today);
     }
 
     /**
@@ -41,6 +54,12 @@ public class PackageDemo {
         // TODO: 3 - Create a java.util.HashMap<String, Integer> using the fully qualified
         //  class name (no import). Put two entries (e.g., "Alice"->90, "Bob"->85) and print it.
         //  Example: java.util.HashMap<String, Integer> map = new java.util.HashMap<>();
+        java.util.HashMap<String, Integer> students = new HashMap<>();
+        students.put("Alice", 90);
+        students.put("Bob", 85);
+        for (String studentName : students.keySet()) {
+            System.out.printf("%s scored %d in the exam\n", studentName, students.get(studentName));
+        } 
 
     }
 
@@ -57,7 +76,7 @@ public class PackageDemo {
     public static double circleArea(double radius) {
         // TODO: 4 (continued) - Return PI * radius * radius using the statically imported PI.
         //  You need to add: import static java.lang.Math.PI; at the top of this file.
-        return 0;
+        return Math.PI * radius * radius;
     }
 
     /**
@@ -69,7 +88,7 @@ public class PackageDemo {
         //  in this project (e.g., com.amigoscode._2_developers._2_conditionals.IfStatements).
         //  Call one of its static methods and print the result.
         //  Example: String result = com.amigoscode._2_developers._2_conditionals.IfStatements.evenOrOdd(4);
-
+        System.out.printf("88 is %s\n", IfStatements.evenOrOdd(88).toLowerCase());
     }
 
     public static void main(String[] args) {
